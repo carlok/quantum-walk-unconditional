@@ -1,11 +1,11 @@
-ℹ [6322/6334] Replayed QuantumWalkMixing.AllCycles
+ℹ [6321/6707] Replayed QuantumWalkMixing.AllCycles
 info: QuantumWalkMixing/AllCycles.lean:295:2: Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-Build completed successfully (6334 jobs).
+Build completed successfully (7402 jobs).
 QuantumWalkUnconditional.cycle_mixing: same statement as AllCycles.cycle_mixing_of_schanuel, without the hypothesis
 QuantumWalkUnconditional.cycle_no_uniform_mixing: same statement as AllCycles.cycle_no_uniform_mixing_of_schanuel, without the hypothesis
 QuantumWalkUnconditional.no_uniform_mixing_21: same statement as AllCycles.no_uniform_mixing_21, without the hypothesis
@@ -23,3 +23,18 @@ OAI.NumberTheory.Transcendence.schanuel : ∀ (n : ℕ) (z : Fin n → ℂ),
 'QuantumWalkUnconditional.cycle_no_uniform_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuantumWalkUnconditional.no_uniform_mixing_21' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuantumWalkUnconditional.no_uniform_mixing_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumWalkUnconditional.Ye.no_uniform_mixing_odd_cycle: same statement as CycleUniformMixing.no_uniform_mixing_odd_cycle_of_schanuel, without the hypothesis
+QuantumWalkUnconditional.Ye.no_uniform_mixing_cycle: same statement as CycleUniformMixing.no_uniform_mixing_cycle_of_schanuel, without the hypothesis
+QuantumWalkUnconditional.Ye.uniform_mixing_cycle_iff: same statement as CycleUniformMixing.uniform_mixing_cycle_iff, without the hypothesis
+SchanuelConjecture and OpenAI's statement: identical terms: false, definitionally equal: true
+def CycleUniformMixing.SchanuelConjecture : Prop :=
+∀ (n : ℕ) (z : Fin n → ℂ),
+  LinearIndependent ℚ z → ↑n ≤ Algebra.trdeg ℚ ↥(IntermediateField.adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z)))
+def CycleUniformMixing.HasUniformMixing : ℕ → Prop :=
+fun n => ∃ τ, ∀ (u v : Fin n), ‖CycleUniformMixing.cycleWalk n τ u v‖ ^ 2 = 1 / ↑n
+'OAI.NumberTheory.Transcendence.schanuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleUniformMixing.uniform_mixing_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumWalkUnconditional.Ye.schanuelConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumWalkUnconditional.Ye.no_uniform_mixing_odd_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumWalkUnconditional.Ye.no_uniform_mixing_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumWalkUnconditional.Ye.uniform_mixing_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

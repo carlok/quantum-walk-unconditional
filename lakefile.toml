@@ -17,6 +17,12 @@ name = "QuantumWalkMixing"
 git = "https://github.com/rohanbalani/quantum-walk-mixing.git"
 rev = "ca0ae1e264b111f9b4f0a1c946fd0d1e4ed1bb0c"
 
+# Z. Ye's formalization, the earlier proof of the conditional theorem.
+[[require]]
+name = "CycleUniformMixing"
+git = "https://github.com/LingyeNBird/cycle-quantum-walk-uniform-mixing.git"
+rev = "61eb4cad531050246f1711171bbf267c6f509d13"
+
 # OpenAI's proof of Schanuel's conjecture (openai/math at 0a7d702), ported to Lean and Mathlib v4.36.0.
 [[require]]
 name = "OAIFourExp"
@@ -25,3 +31,4 @@ rev = "c9208afaf153f1d076257450f67b696753f212b7"
 
 [[lean_lib]]
 name = "QuantumWalkUnconditional"
+globs = ["QuantumWalkUnconditional.*"]
