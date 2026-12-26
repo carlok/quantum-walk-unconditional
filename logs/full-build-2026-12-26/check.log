@@ -1,0 +1,17 @@
+QuantumWalkUnconditional.cycle_mixing: same statement as AllCycles.cycle_mixing_of_schanuel, without the hypothesis
+QuantumWalkUnconditional.cycle_no_uniform_mixing: same statement as AllCycles.cycle_no_uniform_mixing_of_schanuel, without the hypothesis
+QuantumWalkUnconditional.no_uniform_mixing_21: same statement as AllCycles.no_uniform_mixing_21, without the hypothesis
+QuantumWalkUnconditional.no_uniform_mixing_25: same statement as AllCycles.no_uniform_mixing_25, without the hypothesis
+SchanuelConjecture and OpenAI's statement: identical terms: false, definitionally equal: true
+def AllCycles.SchanuelConjecture : Prop :=
+∀ (n : ℕ) (z : Fin n → ℂ),
+  LinearIndependent ℚ z → ↑n ≤ Algebra.trdeg ℚ ↥(IntermediateField.adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z)))
+OAI.NumberTheory.Transcendence.schanuel : ∀ (n : ℕ) (z : Fin n → ℂ),
+  LinearIndependent ℚ z → ↑n ≤ Algebra.trdeg ℚ ↥(IntermediateField.adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z)))
+'OAI.NumberTheory.Transcendence.schanuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCycles.cycle_mixing_of_schanuel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumWalkUnconditional.schanuelConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumWalkUnconditional.cycle_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumWalkUnconditional.cycle_no_uniform_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumWalkUnconditional.no_uniform_mixing_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumWalkUnconditional.no_uniform_mixing_25' depends on axioms: [propext, Classical.choice, Quot.sound]

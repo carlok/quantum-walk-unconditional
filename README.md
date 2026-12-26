@@ -74,51 +74,57 @@ For even `n ≥ 6` Ye's proof does not use Schanuel's conjecture.
 All of them pin the same Mathlib commit and the same revisions of Mathlib's own dependencies. Balani's Lean files
 at this commit are byte for byte the ones in the arXiv ancillary files.
 
-## What was checked, on 23 December 2026
+## What was checked
 
-On a laptop with 36 GB of memory:
+### The full build from source, on 26 December 2026
+
+A fresh clone of this repository at commit `1ea9347`, on a rented machine with 32 virtual CPUs and 256 GB of memory.
+Mathlib came precompiled from its own cache. Everything else was compiled there.
+
+| Step | Outcome | Time | Peak memory |
+|---|---|---|---|
+| Balani's library | no errors | 38 s | |
+| Ye's library | no errors | 75 s | |
+| The port up to `Deep/Absolute/PPProjective` | no errors | 49 min | 114 GB |
+| `Deep/Absolute/PPOmegaAction` | no errors | 76 min | 168 GB |
+| `lake build`: the rest of the port and the two files here | `Build completed successfully (30261 jobs)` | 72 min | 89 GB |
+| `scripts/Check.lean`, `scripts/CheckYe.lean` | the statements are Balani's and Ye's with the hypothesis removed; every theorem uses `[propext, Classical.choice, Quot.sound]` | 40 s | |
+| `scripts/scan.py`: `sorry`, `native_decide`, `axiom` and similar | none in 6,004 files | under 1 min | |
+
+Memory was read every 30 seconds, all processes together. There was no compiled file of the port on the machine at the
+start. The logs show each of its 5,984 modules compiled once. They are in
+[`logs/full-build-2026-12-26`](logs/full-build-2026-12-26), and the script that ran the steps is
+[`scripts/full_build.sh`](scripts/full_build.sh).
+
+`run.log` ends with `RUN_FAILED at scan`. That script scanned the whole of Ye's repository and found nine `sorry` in
+`Challenge.lean`, a file that only lists statements to be proved. Nothing imports it and this build does not compile it.
+The scan in the table is the command given below, on the files that the build uses.
+
+### On a laptop, on 23 December 2026
+
+With 36 GB of memory, against `.olean` files of the port compiled between 13 and 16 December, so without building the
+port again:
 
 | Check | Outcome |
 |---|---|
-| Balani's library, built from source with Lake | no errors |
-| `QuantumWalkUnconditional.lean` | compiles, against `.olean` files of the port that were built earlier (see below) |
-| `#print axioms` on the five theorems, on OpenAI's `schanuel` and on Balani's `cycle_mixing_of_schanuel` | `[propext, Classical.choice, Quot.sound]` for each |
-| Ye's library, built from source with Lake | no errors |
-| `QuantumWalkUnconditional/Ye.lean` | compiles, against the same `.olean` files; its four theorems use `[propext, Classical.choice, Quot.sound]` |
-| Statements of the part from Ye (`scripts/CheckYe.lean`) | the three theorems have Ye's statements with the hypothesis removed, compared as terms |
-| Statements (`scripts/Check.lean`) | the four theorems have Balani's statements with the hypothesis removed, compared as terms |
-| `sorry`, `native_decide`, `axiom` and similar (`scripts/scan.py`) | none in the 5,984 files of the port, in Balani's files, in Ye's library, or here |
-| `leanchecker` (Lean's own kernel replay) on the file here, on each of Balani's eight modules, and on the port's `Schanuel/Proof` and `Schanuel/Statement` | no errors |
+| The two files here, `scripts/Check.lean`, `scripts/CheckYe.lean` | same outcome as above |
+| `leanchecker` (Lean's own kernel replay) on `QuantumWalkUnconditional.lean`, on each of Balani's eight modules, and on the port's `Schanuel/Proof` and `Schanuel/Statement` | no errors |
 | `leanchecker` on the port's `Schanuel` | no verdict: it crashes (segmentation fault) while loading imports, before it checks a proof |
-| Lake setup of this repository | builds the port's `Geo/QC/DirectImage` and the 81 modules it needs, no errors |
 
-The output is in [`logs/balani-build.log`](logs/balani-build.log), [`logs/ye-build.log`](logs/ye-build.log),
-[`logs/check.log`](logs/check.log) and [`logs/scan.log`](logs/scan.log).
+The output is in [`logs/check.log`](logs/check.log), [`logs/scan.log`](logs/scan.log),
+[`logs/balani-build.log`](logs/balani-build.log) and [`logs/ye-build.log`](logs/ye-build.log). The port has also been
+checked on its own: the kernel checker con-leche accepted the 995,468 declarations behind its Schanuel bridge, as its
+README records. That does not cover the files added here.
 
 The two forms of Schanuel's conjecture print the same. As terms they differ in the path Lean chose to the normed ring
 structure on `ℂ`, and in one proof that a field has characteristic zero. Lean accepts them as equal by unfolding
 reducible definitions only.
 
-**The OpenAI part was not built from source here.** `schanuel` needs all 5,984 modules of the port, and two of them,
-`Deep/Absolute/PPOmegaAction` and `Deep/Absolute/PPProjective`, need about 167 GB and 116 GB of memory. The `.olean`
-files used were compiled between 13 and 16 December 2026, module by module, on the same laptop and, for the heavy
-modules, on a rented machine.
-
-They were matched to the port's sources at the commit above as follows. For 5,887 modules, the copy of the source kept
-from the compilation equals the port's file, apart from "Modified by Claude" comment lines. For the other 97 that copy
-was missing or out of date. 93 of these were compiled again from the port's files: no errors, and for each the part of
-the result that other modules see is byte for byte the same as in the file used. The last four were not compiled again
-for lack of memory: `PPOmegaAction`, `Deep/Absolute/UnitComparison`, `Deep/Frob/RelayEval` and `Deep/Relative/Reflect`.
-
-A full build from source is recorded in the port's README: a fresh clone, `lake build`, return code 0, 30,260 jobs, on a
-rented 256 GB machine on 16 December 2026. It was run at commit `1bb740f`, which differs from the commit above only in
-the README. The kernel checker con-leche also accepted the 995,468 declarations behind the port's own Schanuel bridge.
-Neither covers the file added here.
-
 ## How to reproduce
 
 From source, on a machine with 256 GB of memory. The two large modules are built one at a time, because together they
-could need more than that. This sequence has been run for the port, not for this repository.
+could need more than that. This is the sequence of the full build above. It took 3 hours and 22 minutes and cost about
+6 US dollars.
 
 ```bash
 lake exe cache get

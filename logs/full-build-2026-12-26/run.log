@@ -1,0 +1,24 @@
+info: downloading installer
+info: default toolchain set to 'leanprover/lean4:v4.36.0'
+SETUP rc=0 2026-12-26T07:01:36Z git version 2.50.1 cpus=32 memlimit=256000000000
+HEAD 1ea9347698170ae6528e75cbde03d318849e7bc6 status=[]
+START cache 2026-12-26T07:01:37Z: lake exe cache get
+END cache rc=0 103s peak=0G | Already decompressed 9117 file(s)
+OAI oleans before the build: 0
+START balani 2026-12-26T07:03:20Z: lake build @QuantumWalkMixing
+END balani rc=0 38s peak=1G | Build completed successfully (6334 jobs).
+START ye 2026-12-26T07:03:58Z: lake build @CycleUniformMixing
+END ye rc=0 75s peak=2G | Build completed successfully (7313 jobs).
+START projective 2026-12-26T07:05:13Z: lake build OAI.NumberTheory.Transcendence.Deep.Absolute.PPProjective
+END projective rc=0 2946s peak=114G | Build completed successfully (9929 jobs).
+START omega 2026-12-26T07:54:19Z: lake build OAI.NumberTheory.Transcendence.Deep.Absolute.PPOmegaAction
+END omega rc=0 4579s peak=168G | Build completed successfully (9619 jobs).
+START all 2026-12-26T09:10:38Z: lake build
+END all rc=0 4348s peak=89G | Build completed successfully (30261 jobs).
+START check 2026-12-26T10:23:06Z: lake env lean scripts/Check.lean
+END check rc=0 25s peak= | 'QuantumWalkUnconditional.no_uniform_mixing_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+START checkye 2026-12-26T10:23:31Z: lake env lean scripts/CheckYe.lean
+END checkye rc=0 15s peak=0G | 'QuantumWalkUnconditional.Ye.uniform_mixing_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+START scan 2026-12-26T10:23:46Z: python3 scripts/scan.py QuantumWalkUnconditional.lean QuantumWalkUnconditional .lake/packages/QuantumWalkMixing .lake/packages/CycleUniformMixing .lake/packages/OAIFourExp
+END scan rc=1 28s peak=0G | 6010 files, hits: {'sorry': 9}
+RUN_FAILED at scan

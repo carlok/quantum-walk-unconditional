@@ -1,0 +1,16 @@
+✔ [6316/6334] Built QuantumWalkMixing.Width (2.4s)
+✔ [6318/6334] Built QuantumWalkMixing.CommonFactor (5.5s)
+✔ [6320/6334] Built QuantumWalkMixing.CycloNorm (5.2s)
+✔ [6322/6334] Built QuantumWalkMixing.SchanuelReduction (6.2s)
+✔ [6324/6334] Built QuantumWalkMixing.EvenCycles (10s)
+ℹ [6326/6334] Built QuantumWalkMixing.AllCycles (5.0s)
+info: QuantumWalkMixing/AllCycles.lean:295:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [6328/6334] Built QuantumWalkMixing.Chain (4.4s)
+✔ [6330/6334] Built QuantumWalkMixing.SmallCycles (11s)
+✔ [6332/6334] Built QuantumWalkMixing (2.3s)
+Build completed successfully (6334 jobs).

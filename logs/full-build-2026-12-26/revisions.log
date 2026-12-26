@@ -1,0 +1,16 @@
+== HEAD
+1ea9347698170ae6528e75cbde03d318849e7bc6
+== packages
+Cli 50810f72af7618bee62fe9800dc26e806c188703 dirty=0
+CycleUniformMixing 61eb4cad531050246f1711171bbf267c6f509d13 dirty=0
+Diaz f3e3eec0ebb6d6fbcee448bf7391694f316a1720 dirty=0
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9 dirty=0
+OAIFourExp c9208afaf153f1d076257450f67b696753f212b7 dirty=0
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b dirty=0
+QuantumWalkMixing ca0ae1e264b111f9b4f0a1c946fd0d1e4ed1bb0c dirty=0
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a dirty=0
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458 dirty=0
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0 dirty=0
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 dirty=0
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72 dirty=0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203 dirty=0
